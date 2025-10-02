@@ -1,12 +1,9 @@
 from django.urls import path
-from .views import (
-    CarListView, CarDetailView,
-    ManufacturerListView, ManufacturerDetailView
-)
+from .views import ManufacturerAPIView, CarAPIView
 
 urlpatterns = [
-    path('manufacturers/', ManufacturerListView.as_view(), name='manufacturer-list'),
-    path('manufacturers/<int:pk>/', ManufacturerDetailView.as_view(), name='manufacturer-detail'),
-    path('cars/', CarListView.as_view(), name='car-list'),
-    path('cars/<int:pk>/', CarDetailView.as_view(), name='car-detail'),
+    path('manufacturers/', ManufacturerAPIView.as_view(), name='manufacturer-list'),
+    path('manufacturers/<int:pk>/', ManufacturerAPIView.as_view(), name='manufacturer-detail'),
+    path('cars/', CarAPIView.as_view(), name='car-list'),
+    path('cars/<int:pk>/', CarAPIView.as_view(), name='car-detail'),
 ]
